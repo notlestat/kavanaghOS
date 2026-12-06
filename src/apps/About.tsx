@@ -1,5 +1,5 @@
 import { useWindows } from "../system/windows";
-import { PixelIcon } from "../ui/PixelIcon";
+import { CoverIcon } from "../ui/CoverIcon";
 import { describe } from "./registry";
 
 // Like About This Macintosh: each open window gets a memory bar.
@@ -12,7 +12,7 @@ export function About() {
   return (
     <div className="about">
       <div className="about__head">
-        <PixelIcon name="dogtag" size={64} />
+        <CoverIcon name="dogtag" size={64} />
         <div>
           <p className="about__name">kavanaghOS</p>
           <p className="about__version">Version 0.2. Built in public.</p>
@@ -26,7 +26,7 @@ export function About() {
         {rows.length === 0 && <li className="about__empty">No windows open.</li>}
         {rows.map((r) => (
           <li key={r.id} className="about__row">
-            <PixelIcon name={r.spec.icon} size={16} />
+            <CoverIcon name={r.spec.icon} size={16} />
             <span className="about__app">{r.spec.title}</span>
             <span className="about__k">{r.k} K</span>
             <span className="about__bar" aria-hidden="true">

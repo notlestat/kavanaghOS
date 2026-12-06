@@ -3,7 +3,7 @@ import { describe } from "../apps/registry";
 import { patterns, useDesktop } from "../system/desktop";
 import { topWindow, useWindows } from "../system/windows";
 import { cleanUpWindows, openTarget } from "./open";
-import { PixelIcon } from "./PixelIcon";
+import { CoverIcon } from "./CoverIcon";
 
 type MenuItem =
   | { label: string; action?: () => void; disabled?: boolean; checked?: boolean }
@@ -34,7 +34,7 @@ export function MenuBar() {
     {
       id: "system",
       label: "kavanaghOS",
-      title: <PixelIcon name="logo" size={16} />,
+      title: <CoverIcon name="logo" size={10} />,
       items: [
         { label: "About kavanaghOS…", action: () => openTarget({ kind: "app", app: "about" }) },
         { label: "Control Panel", action: () => openTarget({ kind: "app", app: "controls" }) },
@@ -103,7 +103,7 @@ export function MenuBar() {
     {
       id: "windows",
       label: "Open windows",
-      title: <PixelIcon name={frontSpec?.icon ?? "hd"} size={16} />,
+      title: <CoverIcon name={frontSpec?.icon ?? "hd"} size={16} />,
       end: true,
       items: windows.length
         ? [...windows]

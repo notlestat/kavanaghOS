@@ -1,10 +1,11 @@
 import { create } from "zustand";
 import type { Rect } from "./windows";
 
-export type Pattern = "paper" | "blinds" | "classic" | "grain";
+export type Pattern = "paper" | "signal" | "blinds" | "classic" | "grain";
 
 export const patterns: { id: Pattern; label: string }[] = [
   { id: "paper", label: "Paper" },
+  { id: "signal", label: "Signal" },
   { id: "blinds", label: "Blinds" },
   { id: "classic", label: "Grey" },
   { id: "grain", label: "Film Grain" },

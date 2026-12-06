@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { CoverIcon } from "../ui/CoverIcon";
-import type { IconName } from "../ui/CoverIcon";
+import { PixelIcon } from "../ui/PixelIcon";
+import type { IconName } from "../ui/icons";
 
 // Startup: a grey screen with the startup icon, then the welcome box with a
 // progress bar while extension icons march along the bottom, like System 7.
@@ -46,7 +46,7 @@ export function Boot({ onDone }: { onDone: () => void }) {
     <div className="boot" onPointerDown={onDone} role="status" aria-label="Starting kavanaghOS">
       {phase === "icon" ? (
         <div className="boot__icon">
-          <CoverIcon name="bonfire" size={64} />
+          <PixelIcon name="bonfire" size={64} />
         </div>
       ) : (
         <div className="boot__welcome">
@@ -62,7 +62,7 @@ export function Boot({ onDone }: { onDone: () => void }) {
       )}
       <div className="boot__extensions" aria-hidden="true">
         {EXTENSIONS.slice(0, phase === "welcome" ? shownExtensions : 0).map((name) => (
-          <CoverIcon key={name} name={name} />
+          <PixelIcon key={name} name={name} />
         ))}
       </div>
       <p className="boot__skip">Press any key to skip</p>

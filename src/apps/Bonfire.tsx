@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { lastRest, rest } from "../system/bonfire";
 import { patterns, useDesktop } from "../system/desktop";
 import { useWindows } from "../system/windows";
-import { CoverIcon } from "../ui/CoverIcon";
+import { PixelIcon } from "../ui/PixelIcon";
 import { prefersReducedMotion } from "../ui/open";
 
 const time = new Intl.DateTimeFormat("en-GB", {
@@ -33,7 +33,7 @@ export function Bonfire() {
   return (
     <div className="bonfire">
       <div className="bonfire__fire">
-        <CoverIcon name="bonfire" size={96} mirror={flicker} />
+        <PixelIcon name="bonfire" size={96} mirror={flicker} className="pixel-icon--inverted" />
       </div>
       <div className="bonfire__text">
         <p className="bonfire__status" aria-live="polite">

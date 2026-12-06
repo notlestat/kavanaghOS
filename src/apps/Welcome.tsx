@@ -13,8 +13,8 @@ export function Welcome() {
         ? "Click an icon once to open it."
         : "Double-click an icon to open it. Prefer one click? Turn it on in Control Panel.",
     ],
-    ["Move", "動かす", "Drag a window by its title bar."],
-    ["Close", "閉じる", "Click the red circle at the top left of a window."],
+    ["Move", "動かす", "Drag a window by its striped title bar."],
+    ["Close", "閉じる", "Click the small square at the top left of a window."],
     ["Find", "探す", "Every app and every open window is in the menus at the top of the screen."],
     ["Keep", "残す", "Rest at the Bonfire, and the desktop opens next time the way you left it."],
   ];

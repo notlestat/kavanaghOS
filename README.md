@@ -1,6 +1,6 @@
 # kavanaghOS
 
-A personal operating system in the browser. It works like an old Macintosh, with a menu bar, desktop icons, and windows you can drag, resize, zoom and close. It is set like a Swiss type magazine with Bauhaus controls: paper and ink, lowercase chrome, flat fields of colour, and a Japanese name under every title. A red circle closes a window, a blue square fills the screen, and the front window's title bar is yellow.
+A personal operating system in the browser. It works like an old Macintosh, with a menu bar, desktop icons, and windows you can drag, resize, zoom and close. It is set like a Japanese archive catalogue: warm paper, black ink, hairline rules, small type, and a Japanese name under every title. One red marks the logo, the issue number, the bonfire and the Darkroom's grease pencil.
 
 Version 0.2 ships these apps:
 
@@ -32,17 +32,9 @@ The OS uses two open-licence typefaces (OFL 1.1). `src/main.tsx` imports them fr
 - Hanken Grotesk (`@fontsource/hanken-grotesk`) for Latin text, in weights 400 and 500.
 - Zen Kaku Gothic New (`@fontsource/zen-kaku-gothic-new`) for Japanese, in weight 400. Any element with `lang="ja"` uses it. The font comes in about 120 slices, and the browser downloads only the slices a page needs.
 
-The colour tokens sit at the top of `src/styles.css`. `--black` and `--white` hold ink (`#131517`) and paper (`#f1efea`). Each accent has one job:
+The colour tokens sit at the top of `src/styles.css`. `--black` and `--white` keep their 1-bit names but hold ink (`#131517`) and paper (`#f1efea`). `--red` (`#e42b39`) is the only accent.
 
-| Token | Value | Used for |
-| --- | --- | --- |
-| `--yellow` | `#febd09` | Selection: the front window, open menus, highlighted rows |
-| `--red` | `#f0282b` | Closing a window, and the Darkroom's grease pencil |
-| `--blue` | `#4686d2` | Resizing, and keyboard focus |
-
-`--orange` and `--slate` appear only on icons.
-
-`taste/kavanagh-references/index.html` is the earlier design reference for the type and paper. Open it in a browser to see the palette, the type scale and example pieces. Its `source.png` is third-party reference material, so git ignores it.
+`taste/kavanagh-references/index.html` is the design reference these values come from. Open it in a browser to see the palette, the type scale and example pieces. Its `source.png` is third-party reference material, so git ignores it.
 
 ## Add a file or folder
 
@@ -62,7 +54,7 @@ Every file and folder is a node in `src/system/fs.ts`.
 
 ## Draw an icon
 
-Icons are small catalogue covers in `src/ui/CoverIcon.tsx`, drawn as SVG on a 48 by 48 grid. Each one is a 26 by 38 field of colour with one mark: a circle, square, triangle, dots or a short bar. To add one, add its name to `IconName` and its shapes to `icons`. Use the colour tokens rather than hex values, so the icons follow `src/styles.css`.
+Icons are 32 by 32 pixel grids in `src/ui/icons.ts`. Each row is a string: `#` is ink, `.` is paper, and a space is transparent. `toRuns()` turns the rows into SVG rectangles.
 
 ## How the code is laid out
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { getNode } from "../system/fs";
 import type { Target, WindowState } from "../system/windows";
-import type { IconName } from "../ui/CoverIcon";
+import type { IconName } from "../ui/icons";
 import { About } from "./About";
 import { Bonfire } from "./Bonfire";
 import { Cinema } from "./Cinema";

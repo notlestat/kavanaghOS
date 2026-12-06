@@ -1,0 +1,1553 @@
+/* =========================================================
+   kavanaghOS: an old Macintosh set like a Japanese archive catalogue.
+   Values come from taste/kavanagh-references: paper, ink, hairlines,
+   one red mark. Type is Hanken Grotesk with Zen Kaku Gothic New,
+   both open licence and bundled (see src/main.tsx).
+   ========================================================= */
+
+:root {
+  /* "black" and "white" keep their 1-bit roles; their values are ink and paper. */
+  --black: #131517;
+  --white: #f1efea;
+  --glassine: #e4e3d6;
+  --picture: #fdfdfd;
+  --ink-soft: #6b6a66;
+  --hair: rgba(19, 21, 23, 0.22);
+  --red: #e42b39;
+  --disabled: #9a9893;
+  --font: "Hanken Grotesk", "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
+  --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hanken Grotesk", sans-serif;
+
+  --menu-bar-height: 22px; /* keep in sync with src/system/layout.ts */
+  --title-bar-height: 22px;
+
+  /* 1-bit fills, drawn as small tiles. */
+  --fill-50: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='2' height='2' fill='%23f1efea'/%3E%3Crect width='1' height='1' fill='%23131517'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23131517'/%3E%3C/svg%3E");
+  --fill-25: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='2' height='2' fill='%23f1efea'/%3E%3Crect width='1' height='1' fill='%23131517'/%3E%3C/svg%3E");
+  --fill-88: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23131517'/%3E%3Crect width='1' height='1' fill='%23f1efea'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23f1efea'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Japanese lines sit under the Latin ones, so they stay at 400. Only that
+   weight is bundled: each weight adds about 100 kB of @font-face rules. */
+[lang="ja"] {
+  font-family: var(--font-jp);
+  font-weight: 400;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Pixel icons ---------- */
+.pixel-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.px-b {
+  fill: var(--black);
+}
+
+.px-w {
+  fill: var(--white);
+}
+
+/* On black backgrounds: white lines, black fill. */
+.pixel-icon--inverted .px-b {
+  fill: var(--white);
+}
+
+.pixel-icon--inverted .px-w {
+  fill: var(--black);
+}
+
+/* ---------- Menu bar ---------- */
+.menu-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: var(--menu-bar-height);
+  display: flex;
+  align-items: stretch;
+  padding: 0 6px;
+  background: var(--white);
+  border-bottom: 1px solid var(--black);
+  font-weight: 500;
+  user-select: none;
+}
+
+.menu-bar__menus {
+  display: flex;
+}
+
+.menu-bar__slot {
+  position: relative;
+}
+
+.menu-bar__title {
+  height: 100%;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  cursor: default;
+  display: flex;
+  align-items: center;
+}
+
+.menu-bar__title--logo {
+  padding: 0 12px;
+}
+
+.menu-bar__title.is-open {
+  background: var(--black);
+  color: var(--white);
+}
+
+.menu-bar__title.is-open .px-b {
+  fill: var(--white);
+}
+
+.menu-bar__title.is-open .px-w {
+  fill: var(--black);
+}
+
+.menu-bar__clock {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-bar__menus {
+  flex: 1;
+}
+
+/* The open-windows menu sits at the right end, before the clock. */
+.menu-bar__slot--end {
+  margin-left: auto;
+  border-left: 1px solid var(--hair);
+}
+
+.menu-bar__slot--end .menu {
+  left: auto;
+  right: 0;
+}
+
+/* The one red mark in the menu bar. */
+.menu-bar__title--logo .px-b {
+  fill: var(--red);
+}
+
+.menu {
+  position: absolute;
+  top: calc(var(--menu-bar-height) - 1px);
+  left: 0;
+  z-index: 1;
+  min-width: 210px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--black);
+}
+
+.menu__item {
+  width: 100%;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.menu__check {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.menu__item:not([aria-disabled="true"]):hover,
+.menu__item:not([aria-disabled="true"]):focus-visible {
+  background: var(--black);
+  color: var(--white);
+  outline: none;
+}
+
+.menu__item[aria-disabled="true"] {
+  color: var(--disabled);
+}
+
+.menu__separator {
+  margin: 3px 0;
+  border-top: 1px solid var(--hair);
+}
+
+/* ---------- Desktop ---------- */
+.desktop {
+  position: fixed;
+  inset: var(--menu-bar-height) 0 0;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.desktop--paper {
+  background: var(--glassine);
+}
+
+.desktop--classic {
+  background: var(--fill-50);
+  background-size: 2px 2px;
+}
+
+/* Noir: light through venetian blinds, falling across a dark wall. */
+.desktop--blinds {
+  background: var(--fill-88);
+  background-size: 4px 4px;
+}
+
+.desktop--blinds::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill-50);
+  background-size: 2px 2px;
+  clip-path: polygon(50% 0, 74% 0, 56% 100%, 32% 100%);
+  mask-image: repeating-linear-gradient(-6deg, #000 0 9px, transparent 9px 23px);
+  pointer-events: none;
+}
+
+.desktop--grain {
+  background-color: var(--glassine);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  image-rendering: auto;
+}
+
+.desktop__icons {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.desktop__trash {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+}
+
+.file-icon {
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.file-icon__label {
+  max-width: 100%;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.file-icon__jp {
+  max-width: 100%;
+  font-size: 9px;
+  line-height: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.file-icon--desktop .file-icon__label {
+  background: var(--white);
+}
+
+/* Selected icons darken, as on a colour Mac, so outline-only icons stay visible. */
+.file-icon.is-selected .px-w {
+  fill: var(--ink-soft);
+}
+
+.file-icon.is-selected .file-icon__label {
+  background: var(--black);
+  color: var(--white);
+}
+
+.file-icon:focus-visible {
+  outline: 1px solid var(--red);
+}
+
+/* ---------- Windows ---------- */
+.window {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(var(--w), calc(100vw - 16px));
+  height: min(var(--h), calc(100dvh - var(--menu-bar-height) - 16px));
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--black);
+}
+
+.window:focus {
+  outline: none;
+}
+
+.window__titlebar {
+  position: relative;
+  height: var(--title-bar-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--black);
+  touch-action: none;
+  user-select: none;
+}
+
+/* Seven pinstripes across the active title bar. */
+.window.is-focused .window__titlebar::before {
+  content: "";
+  position: absolute;
+  inset: 4px 2px auto;
+  height: 13px;
+  background: repeating-linear-gradient(to bottom, var(--hair) 0 1px, transparent 1px 3px);
+}
+
+.window__title {
+  position: relative;
+  max-width: calc(100% - 64px);
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: var(--title-bar-height);
+}
+
+.window__title > span {
+  display: block;
+  padding: 0 8px;
+  background: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window:not(.is-focused) .window__title {
+  color: var(--disabled);
+}
+
+.window__box {
+  position: absolute;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--black);
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.window__close {
+  left: 8px;
+}
+
+.window__zoom {
+  right: 8px;
+}
+
+.window__zoom::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+}
+
+.window__box:active {
+  background: var(--black);
+}
+
+/* Inactive windows hide their boxes, like the real thing. They stay focusable. */
+.window:not(.is-focused) .window__box {
+  opacity: 0;
+}
+
+.window:not(.is-focused) .window__box:focus-visible {
+  opacity: 1;
+}
+
+.window__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* System 7 scroll bar, drawn by ScrollArea. */
+.scroll {
+  display: flex;
+  height: 100%;
+}
+
+.scroll__content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scroll__content::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll__content:focus-visible {
+  outline: 1px dotted var(--black);
+  outline-offset: -3px;
+}
+
+.scroll__inner {
+  min-height: 100%;
+}
+
+.scroll__bar {
+  width: 16px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--black);
+  user-select: none;
+}
+
+.scroll__track {
+  position: relative;
+  flex: 1;
+  touch-action: none;
+}
+
+.window.is-focused .scroll.is-scrollable .scroll__track {
+  background: var(--fill-50);
+  background-size: 2px 2px;
+}
+
+.scroll__thumb {
+  position: absolute;
+  left: 0;
+  width: 15px;
+  height: 16px;
+  background: var(--white);
+  border-top: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  touch-action: none;
+}
+
+.window:not(.is-focused) .scroll__thumb {
+  display: none;
+}
+
+.scroll__arrow {
+  height: 16px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.scroll__arrow--up {
+  border-bottom: 1px solid var(--black);
+}
+
+.scroll__arrow--down {
+  border-top: 1px solid var(--black);
+}
+
+.window.is-focused .scroll__arrow--up {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 0.5 L10.5 5.5 H7.5 V8.5 H3.5 V5.5 H0.5 Z' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E");
+}
+
+.window.is-focused .scroll__arrow--down {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 8.5 L10.5 3.5 H7.5 V0.5 H3.5 V3.5 H0.5 Z' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E");
+}
+
+.scroll__arrow:active {
+  background-color: var(--black);
+}
+
+.window__footer {
+  position: relative;
+  height: 16px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--black);
+}
+
+.window__grow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  border-left: 1px solid var(--black);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.window.is-focused .window__grow {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Crect x='3.5' y='3.5' width='8' height='8' fill='%23f1efea' stroke='%23131517'/%3E%3Crect x='0.5' y='0.5' width='6' height='6' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E")
+    center / 12px 12px no-repeat;
+}
+
+/* Zoom rects: XOR-style outlines that step out from an icon. */
+.zoom-rects {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.zoom-rects__rect {
+  position: absolute;
+  border: 1px solid var(--white);
+  mix-blend-mode: difference;
+  opacity: 0;
+  animation: zoom-step 70ms linear forwards;
+}
+
+@keyframes zoom-step {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Controls ---------- */
+.mac-button {
+  white-space: nowrap;
+  min-width: 68px;
+  height: 22px;
+  margin: 4px;
+  padding: 0 14px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  cursor: default;
+}
+
+.mac-button:active:not(:disabled) {
+  background: var(--black);
+  color: var(--white);
+}
+
+.mac-button:disabled {
+  color: var(--disabled);
+  border-color: var(--disabled);
+}
+
+/* The default button: a thick ring with a 1px gap. */
+.mac-button--default {
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 3px var(--black);
+}
+
+.mac-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  cursor: default;
+}
+
+.mac-radio input {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.mac-radio input:checked {
+  background: radial-gradient(circle, var(--black) 0 3px, var(--white) 3.5px);
+}
+
+/* ---------- Finder ---------- */
+.finder {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.finder__info {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 5px 12px;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--hair);
+}
+
+.finder__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 100px);
+  align-content: start;
+  gap: 10px 4px;
+  padding: 14px 10px;
+}
+
+/* ---------- Documents ---------- */
+.doc {
+  padding: 26px 28px 36px;
+}
+
+.doc__kicker {
+  margin: 0 0 10px;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.doc__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+}
+
+.doc__jp {
+  margin: 2px 0 22px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink-soft);
+}
+
+.doc__facts {
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.doc__fact {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  padding: 6px 0;
+  border-top: 1px solid var(--hair);
+}
+
+.doc__fact dt {
+  padding-top: 2px;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.doc__fact dd {
+  margin: 0;
+}
+
+.doc__p {
+  max-width: 32em;
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.doc__in-os {
+  margin-top: 22px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--hair);
+}
+
+.doc__in-os p {
+  margin: 0;
+}
+
+.doc__in-os .doc__in-os-label {
+  margin-bottom: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Cinema ---------- */
+.cinema {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  height: 100%;
+}
+
+.cinema__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--black);
+}
+
+.cinema__film {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--black);
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.cinema__film-title {
+  font-weight: 500;
+}
+
+.cinema__film-year {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema__film[aria-current="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.cinema__stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+}
+
+.cinema__screen {
+  position: relative;
+  height: 250px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.card {
+  margin: 0;
+}
+
+.card--title {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.card--credit {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card--credit strong {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.card--clock {
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card--freeze {
+  position: absolute;
+  inset: 0;
+}
+
+.card__caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 2px 6px;
+  background: var(--black);
+  font-weight: 500;
+}
+
+.cinema__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cinema__timecode {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema__meta {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.cinema__note {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+/* ---------- Bonfire ---------- */
+.bonfire {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.bonfire__fire {
+  align-self: center;
+}
+
+.bonfire__status {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.bonfire__last {
+  max-width: 28ch;
+  margin: 0;
+  font-size: 12px;
+  color: #c8c8c8;
+}
+
+.bonfire .mac-button--default {
+  box-shadow:
+    0 0 0 2px var(--black),
+    0 0 0 3px var(--white);
+}
+
+/* ---------- About ---------- */
+.about {
+  padding: 14px 16px;
+}
+
+.about__head {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--black);
+}
+
+.about__name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.about__version {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.about__memory-total {
+  margin: 0;
+  text-align: right;
+}
+
+.about__memory-total dt {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about__memory-total dd {
+  margin: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.about__rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 64px 130px;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+}
+
+.about__app {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about__k {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.about__bar {
+  height: 11px;
+  border: 1px solid var(--black);
+}
+
+.about__bar span {
+  display: block;
+  height: 100%;
+  background: var(--fill-50);
+  background-size: 2px 2px;
+}
+
+.about__empty {
+  padding: 8px 0;
+  color: var(--disabled);
+}
+
+/* ---------- Darkroom ---------- */
+.darkroom {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+}
+
+.darkroom__viewfinder {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  background: var(--black);
+  color: var(--white);
+}
+
+.darkroom__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.darkroom__canvas.is-hidden {
+  visibility: hidden;
+}
+
+.darkroom__idle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.darkroom__idle p {
+  max-width: 30ch;
+  margin: 0;
+}
+
+.darkroom__idle .mac-button--default {
+  box-shadow:
+    0 0 0 2px var(--black),
+    0 0 0 3px var(--white);
+}
+
+.darkroom__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+}
+
+.darkroom__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+
+.darkroom__filters {
+  display: flex;
+  gap: 14px;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.darkroom__sheet {
+  display: flex;
+  gap: 2px;
+  min-height: 84px;
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+  overflow-x: auto;
+  border-top: 1px solid var(--hair);
+}
+
+.darkroom__sheet li {
+  flex: 0 0 auto;
+}
+
+.darkroom__frame {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding: 6px 6px 2px;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.darkroom__frame img {
+  display: block;
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--black);
+  image-rendering: pixelated;
+}
+
+/* Grease pencil: frame numbers and circles, the red marks of the Darkroom. */
+.hand path,
+.darkroom__circle path {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hand path {
+  stroke-width: 1.5;
+}
+
+.darkroom__circle {
+  position: absolute;
+  inset: 0 0 12px;
+  width: 100%;
+  height: calc(100% - 12px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.darkroom__circle path {
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.darkroom__empty {
+  align-self: center;
+  font-size: 12px;
+  color: var(--disabled);
+}
+
+/* ---------- Startup ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  background: var(--glassine);
+  user-select: none;
+}
+
+.boot__welcome {
+  width: min(380px, calc(100vw - 32px));
+  padding: 24px 26px 22px;
+  background: var(--white);
+  border: 1px solid var(--black);
+}
+
+.boot__kicker {
+  margin: 0 0 10px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.boot__title {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+}
+
+.boot__status {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.boot__bar {
+  height: 6px;
+  border: 1px solid var(--black);
+}
+
+.boot__fill {
+  height: 100%;
+  background: var(--black);
+}
+
+.boot__extensions {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.boot__skip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 1px 6px;
+  background: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-rects {
+    display: none;
+  }
+}
+
+/* ---------- Japanese titles and printed matter ---------- */
+.window__jp {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.label {
+  margin: 0;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* A line of caps running down an edge, like a book spine. */
+.spine {
+  margin: 0;
+  writing-mode: vertical-rl;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.file-icon--desktop .file-icon__jp {
+  padding: 0 3px;
+  background: var(--white);
+}
+
+/* The bonfire burns in the one red. */
+.bonfire .px-b {
+  fill: var(--red);
+}
+
+/* ---------- Checkbox ---------- */
+.mac-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.mac-check input {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border: 1px solid var(--black);
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.mac-check input:checked {
+  background:
+    linear-gradient(45deg, transparent 45%, var(--black) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--black) 45% 55%, transparent 55%),
+    var(--white);
+}
+
+/* ---------- Start Here ---------- */
+.welcome {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+
+.welcome > .spine {
+  padding: 18px 0;
+  border-right: 1px solid var(--hair);
+  align-items: center;
+  background: var(--glassine);
+}
+
+.welcome__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 24px 16px;
+}
+
+.welcome__title {
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.welcome__jp {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.welcome__steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+
+.welcome__steps li {
+  display: grid;
+  grid-template-columns: 22px 78px minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  align-items: baseline;
+}
+
+.welcome__n {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome__label {
+  display: grid;
+  font-weight: 500;
+}
+
+.welcome__label span {
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.welcome__text {
+  line-height: 1.5;
+}
+
+.welcome__actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.welcome__actions .mac-check {
+  margin-right: auto;
+}
+
+/* ---------- Control Panel ---------- */
+.controls {
+  padding: 8px 18px 14px;
+}
+
+.controls__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.controls__row:last-child {
+  border-bottom: 0;
+}
+
+.controls__legend {
+  float: left;
+  display: grid;
+  align-content: start;
+  padding: 0;
+  font-size: 9px;
+  line-height: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.controls__legend span {
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.controls__options {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.controls__options--patterns {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  justify-items: stretch;
+}
+
+.controls__pattern {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  cursor: default;
+}
+
+.controls__pattern input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.controls__swatch {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  outline: 1px solid var(--hair);
+  outline-offset: 0;
+  image-rendering: pixelated;
+}
+
+.controls__pattern input:checked + .controls__swatch {
+  outline: 1px solid var(--black);
+  outline-offset: 2px;
+}
+
+.controls__pattern input:focus-visible + .controls__swatch {
+  outline: 1px solid var(--red);
+  outline-offset: 2px;
+}
+
+.controls__note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .menu-bar__title {
+    padding: 0 7px;
+  }
+
+  .menu-bar__clock {
+    padding: 0 8px;
+  }
+
+  .window {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .window__titlebar {
+    height: 32px;
+  }
+
+  .window__title {
+    line-height: 32px;
+  }
+
+  .window.is-focused .window__titlebar::before {
+    top: 9px;
+  }
+
+  .window__box {
+    top: 7px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .window__footer {
+    display: none;
+  }
+
+  .desktop__icons {
+    left: 8px;
+    right: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .file-icon {
+    width: 100%;
+    max-width: 96px;
+  }
+
+  .cinema {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cinema__list {
+    display: flex;
+    border-right: 0;
+  }
+
+  .cinema__list li {
+    flex: 1;
+  }
+
+  .cinema__film {
+    flex-direction: column;
+    gap: 0;
+    border-right: 1px solid var(--black);
+  }
+
+  .darkroom__controls {
+    flex-wrap: wrap;
+  }
+
+  .welcome__actions .mac-check {
+    flex-basis: 100%;
+    margin-bottom: 6px;
+  }
+
+  .welcome {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .welcome__body {
+    padding: 18px 16px 14px;
+  }
+
+  .controls__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .controls__legend {
+    float: none;
+  }
+}

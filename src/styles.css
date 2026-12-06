@@ -1,19 +1,27 @@
 /* =========================================================
-   kavanaghOS: an old Macintosh set like a Japanese archive catalogue.
-   Values come from taste/kavanagh-references: paper, ink, hairlines,
-   one red mark. Type is Hanken Grotesk with Zen Kaku Gothic New,
-   both open licence and bundled (see src/main.tsx).
+   kavanaghOS: a desktop set like a Swiss type magazine, with Bauhaus
+   shapes for the controls. Paper and ink, lowercase chrome, flat fields
+   of colour. Each colour has one job:
+     yellow  selected or focused (the front window, a highlighted item)
+     red     close, and marks made by hand (the Darkroom's grease pencil)
+     blue    resize, and keyboard focus
+   Type is Hanken Grotesk with Zen Kaku Gothic New, both open licence and
+   bundled (see src/main.tsx). Icons are small covers (src/ui/CoverIcon.tsx).
    ========================================================= */
 
 :root {
   /* "black" and "white" keep their 1-bit roles; their values are ink and paper. */
   --black: #131517;
   --white: #f1efea;
-  --glassine: #e4e3d6;
+  --glassine: #e8e5de;
   --picture: #fdfdfd;
   --ink-soft: #6b6a66;
   --hair: rgba(19, 21, 23, 0.22);
-  --red: #e42b39;
+  --red: #f0282b;
+  --yellow: #febd09;
+  --blue: #4686d2;
+  --orange: #f58009;
+  --slate: #8d9bb5;
   --disabled: #9a9893;
   --font: "Hanken Grotesk", "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
   --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hanken Grotesk", sans-serif;
@@ -59,7 +67,7 @@ input {
 }
 
 :focus-visible {
-  outline: 1px solid var(--red);
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -79,27 +87,19 @@ input {
   white-space: nowrap;
 }
 
-/* ---------- Pixel icons ---------- */
-.pixel-icon {
+/* ---------- Icons ---------- */
+.cover-icon {
   display: block;
   flex-shrink: 0;
 }
 
-.px-b {
-  fill: var(--black);
-}
-
-.px-w {
-  fill: var(--white);
-}
-
-/* On black backgrounds: white lines, black fill. */
-.pixel-icon--inverted .px-b {
-  fill: var(--white);
-}
-
-.pixel-icon--inverted .px-w {
-  fill: var(--black);
+/* Chrome speaks in lowercase, like a Swiss type magazine. Content keeps its case. */
+.menu-bar__title,
+.menu__item,
+.window__title,
+.file-icon__label,
+.mac-button {
+  text-transform: lowercase;
 }
 
 /* ---------- Menu bar ---------- */
@@ -142,16 +142,7 @@ input {
 }
 
 .menu-bar__title.is-open {
-  background: var(--black);
-  color: var(--white);
-}
-
-.menu-bar__title.is-open .px-b {
-  fill: var(--white);
-}
-
-.menu-bar__title.is-open .px-w {
-  fill: var(--black);
+  background: var(--yellow);
 }
 
 .menu-bar__clock {
@@ -174,11 +165,6 @@ input {
 .menu-bar__slot--end .menu {
   left: auto;
   right: 0;
-}
-
-/* The one red mark in the menu bar. */
-.menu-bar__title--logo .px-b {
-  fill: var(--red);
 }
 
 .menu {
@@ -216,8 +202,7 @@ input {
 
 .menu__item:not([aria-disabled="true"]):hover,
 .menu__item:not([aria-disabled="true"]):focus-visible {
-  background: var(--black);
-  color: var(--white);
+  background: var(--yellow);
   outline: none;
 }
 
@@ -235,11 +220,15 @@ input {
   position: fixed;
   inset: var(--menu-bar-height) 0 0;
   overflow: hidden;
-  image-rendering: pixelated;
 }
 
 .desktop--paper {
   background: var(--glassine);
+}
+
+/* Signal: the whole desk in the yellow of a magazine cover. */
+.desktop--signal {
+  background: var(--yellow);
 }
 
 .desktop--classic {
@@ -319,18 +308,13 @@ input {
   background: var(--white);
 }
 
-/* Selected icons darken, as on a colour Mac, so outline-only icons stay visible. */
-.file-icon.is-selected .px-w {
-  fill: var(--ink-soft);
-}
-
 .file-icon.is-selected .file-icon__label {
   background: var(--black);
   color: var(--white);
 }
 
 .file-icon:focus-visible {
-  outline: 1px solid var(--red);
+  outline: 2px solid var(--blue);
 }
 
 /* ---------- Windows ---------- */
@@ -350,30 +334,26 @@ input {
   outline: none;
 }
 
+/* The front window's title bar is a field of yellow, like a cover. */
 .window__titlebar {
   position: relative;
   height: var(--title-bar-height);
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  padding: 0 30px 0 28px;
   border-bottom: 1px solid var(--black);
   touch-action: none;
   user-select: none;
 }
 
-/* Seven pinstripes across the active title bar. */
-.window.is-focused .window__titlebar::before {
-  content: "";
-  position: absolute;
-  inset: 4px 2px auto;
-  height: 13px;
-  background: repeating-linear-gradient(to bottom, var(--hair) 0 1px, transparent 1px 3px);
+.window.is-focused .window__titlebar {
+  background: var(--yellow);
 }
 
 .window__title {
   position: relative;
-  max-width: calc(100% - 64px);
+  min-width: 0;
   margin: 0;
   font-size: 12px;
   font-weight: 500;
@@ -382,8 +362,6 @@ input {
 
 .window__title > span {
   display: block;
-  padding: 0 8px;
-  background: var(--white);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -393,34 +371,38 @@ input {
   color: var(--disabled);
 }
 
+/* Bauhaus controls: a red circle closes, a blue square fills the screen. */
 .window__box {
   position: absolute;
-  top: 4px;
-  width: 13px;
-  height: 13px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
   padding: 0;
-  border: 1px solid var(--black);
-  background: var(--white);
-  box-shadow: 0 0 0 2px var(--white);
+  border: 0;
+  cursor: default;
+}
+
+/* A larger hit area than the shape, without moving the shape. */
+.window__box::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
 }
 
 .window__close {
-  left: 8px;
+  left: 9px;
+  border-radius: 50%;
+  background: var(--red);
 }
 
 .window__zoom {
-  right: 8px;
+  right: 9px;
+  background: var(--blue);
 }
 
-.window__zoom::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid var(--black);
-  border-bottom: 1px solid var(--black);
+.window__zoom[aria-pressed="true"] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--blue);
 }
 
 .window__box:active {
@@ -476,7 +458,7 @@ input {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--black);
+  border-left: 1px solid var(--hair);
   user-select: none;
 }
 
@@ -486,9 +468,9 @@ input {
   touch-action: none;
 }
 
+/* A hairline track with a solid ink bar for a thumb. */
 .window.is-focused .scroll.is-scrollable .scroll__track {
-  background: var(--fill-50);
-  background-size: 2px 2px;
+  background: linear-gradient(to right, transparent 7px, var(--hair) 7px 8px, transparent 8px);
 }
 
 .scroll__thumb {
@@ -496,9 +478,7 @@ input {
   left: 0;
   width: 15px;
   height: 16px;
-  background: var(--white);
-  border-top: 1px solid var(--black);
-  border-bottom: 1px solid var(--black);
+  background: linear-gradient(to right, transparent 5px, var(--black) 5px 10px, transparent 10px);
   touch-action: none;
 }
 
@@ -513,47 +493,46 @@ input {
   background-position: center;
 }
 
-.scroll__arrow--up {
-  border-bottom: 1px solid var(--black);
-}
-
-.scroll__arrow--down {
-  border-top: 1px solid var(--black);
-}
-
+/* Arrows are small ink triangles. */
 .window.is-focused .scroll__arrow--up {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 0.5 L10.5 5.5 H7.5 V8.5 H3.5 V5.5 H0.5 Z' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M4 0 L8 6 H0 Z' fill='%23131517'/%3E%3C/svg%3E");
 }
 
 .window.is-focused .scroll__arrow--down {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M5.5 8.5 L10.5 3.5 H7.5 V0.5 H3.5 V3.5 H0.5 Z' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0 H8 L4 6 Z' fill='%23131517'/%3E%3C/svg%3E");
 }
 
 .scroll__arrow:active {
-  background-color: var(--black);
+  background-color: var(--yellow);
 }
 
 .window__footer {
   position: relative;
   height: 16px;
   flex-shrink: 0;
-  border-top: 1px solid var(--black);
+  border-top: 1px solid var(--hair);
 }
 
+/* The resize corner: an ink triangle tucked into the corner. */
 .window__grow {
   position: absolute;
   right: 0;
   bottom: 0;
   width: 16px;
   height: 16px;
-  border-left: 1px solid var(--black);
   cursor: nwse-resize;
   touch-action: none;
 }
 
-.window.is-focused .window__grow {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Crect x='3.5' y='3.5' width='8' height='8' fill='%23f1efea' stroke='%23131517'/%3E%3Crect x='0.5' y='0.5' width='6' height='6' fill='%23f1efea' stroke='%23131517'/%3E%3C/svg%3E")
-    center / 12px 12px no-repeat;
+.window.is-focused .window__grow::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 9px;
+  height: 9px;
+  background: var(--black);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 /* Zoom rects: XOR-style outlines that step out from an icon. */
@@ -598,8 +577,7 @@ input {
 }
 
 .mac-button:active:not(:disabled) {
-  background: var(--black);
-  color: var(--white);
+  background: var(--yellow);
 }
 
 .mac-button:disabled {
@@ -607,11 +585,14 @@ input {
   border-color: var(--disabled);
 }
 
-/* The default button: a thick ring with a 1px gap. */
+/* The default button is a solid ink block. */
 .mac-button--default {
-  box-shadow:
-    0 0 0 2px var(--white),
-    0 0 0 3px var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.mac-button--default:active:not(:disabled) {
+  color: var(--black);
 }
 
 .mac-radio {
@@ -767,7 +748,7 @@ input {
   gap: 8px;
   padding: 7px 10px;
   border: 0;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px solid var(--hair);
   background: none;
   text-align: left;
   cursor: default;
@@ -783,8 +764,7 @@ input {
 }
 
 .cinema__film[aria-current="true"] {
-  background: var(--black);
-  color: var(--white);
+  background: var(--yellow);
 }
 
 .cinema__stage {
@@ -991,8 +971,7 @@ input {
 .about__bar span {
   display: block;
   height: 100%;
-  background: var(--fill-50);
-  background-size: 2px 2px;
+  background: var(--black);
 }
 
 .about__empty {
@@ -1249,11 +1228,6 @@ input {
   background: var(--white);
 }
 
-/* The bonfire burns in the one red. */
-.bonfire .px-b {
-  fill: var(--red);
-}
-
 /* ---------- Checkbox ---------- */
 .mac-check {
   display: inline-flex;
@@ -1441,7 +1415,7 @@ input {
 }
 
 .controls__pattern input:focus-visible + .controls__swatch {
-  outline: 1px solid var(--red);
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 

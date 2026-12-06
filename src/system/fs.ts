@@ -1,4 +1,4 @@
-import type { IconName } from "../ui/icons";
+import type { IconName } from "../ui/CoverIcon";
 import type { Target } from "./windows";
 
 export interface DocContent {
@@ -42,8 +42,8 @@ const nodes: FsNode[] = [
     doc: {
       kicker: "kavanaghOS 0.2",
       paragraphs: [
-        "A personal operating system in the browser. It looks like a 1-bit Macintosh and runs on the things I grew up with: Call of Duty, Dark Souls, Swiss design and the Bauhaus, black-and-white film, Davide Sorrenti and Japanese archive fashion.",
-        "Double-click a folder to open it. Drag windows by their title bars. Rest at the Bonfire to save the desktop the way you left it.",
+        "I'm Corey Kavanagh, an art director and designer in London. I work across art direction, branding, creative technology and video.",
+        "kavanaghOS is my personal operating system in the browser. Its folders hold my archive, the films I return to, my design references and my projects. Its apps play film title cards, shoot contact sheets from your webcam, and save the desktop the way you left it.",
       ],
     },
   },

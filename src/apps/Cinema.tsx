@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CoverIcon } from "../ui/CoverIcon";
+import { PixelIcon } from "../ui/PixelIcon";
 import { prefersReducedMotion } from "../ui/open";
 
 interface Film {
@@ -119,7 +119,7 @@ function Card({ film, card }: { film: Film; card: number }) {
   if (film.id === "leon")
     return (
       <div className="card card--plant">
-        <CoverIcon name="plant" size={128} />
+        <PixelIcon name="plant" size={128} className="pixel-icon--inverted" />
       </div>
     );
   return (

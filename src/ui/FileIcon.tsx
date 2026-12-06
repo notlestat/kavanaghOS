@@ -1,7 +1,7 @@
 import type { PointerEvent } from "react";
 import type { FsNode } from "../system/fs";
 import { useSettings } from "../system/settings";
-import { CoverIcon } from "./CoverIcon";
+import { PixelIcon } from "./PixelIcon";
 
 interface FileIconProps {
   node: FsNode;
@@ -42,7 +42,7 @@ export function FileIcon({ node, selected, onSelect, onOpen, onDesktop = false }
         }
       }}
     >
-      <CoverIcon name={node.icon} size={48} />
+      <PixelIcon name={node.icon} size={48} />
       <span className="file-icon__label">{node.name}</span>
       <span className="file-icon__jp" lang="ja">
         {node.jp}

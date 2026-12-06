@@ -1,4 +1,4 @@
-import type { IconName } from "../ui/CoverIcon";
+import type { IconName } from "../ui/icons";
 import type { Target } from "./windows";
 
 export interface DocContent {

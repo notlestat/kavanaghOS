@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · kavanaghOS references</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Shippori+Mincho:wght@400;500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+JP:wght@400&display=swap">
+<style>
+  :root { --canvas: #e4e2dd; --canvas-ink: #6b6a66; }
+  :root {
+    --taste-paper: #f1efea;
+    --taste-glassine: #e4e3d6;
+    --taste-white: #fdfdfd;
+    --taste-ink: #131517;
+    --taste-ink-soft: #6b6a66;
+    --taste-hair: rgba(19, 21, 23, .22);
+    --taste-red: #e42b39;
+    --taste-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --taste-jp: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+    --taste-serif: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+    --taste-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · kavanaghOS references
+Source:   twelve Cosmos images tiled into one 1680×700 sheet. Top: Comme des Garçons Six No. 2 (1988), Stefan Hürlimann
+          "Rein und schön / Bauhaus in Japan" posters, a Japanese catalogue spread (artless Inc.), Undercover book cover,
+          Nick Knight's Yohji Yamamoto: Mémoire de la Mode cover (1997), Sorrenti See Know Evil spread. Bottom: Sorrenti ArgueSKE,
+          Number (N)ine magazine scan, Number (N)ine SS05 knit, Provoke covers, FRUiTS No. 7, Moriyama Tokyo (1978)
+          · captured 6 Dec 2026 via cosmos.so · source.png is the reference: not committed, remove it before sharing
+Feels:    a quiet catalogue on off-white paper; tiny type, a vertical spine, hairlines; the picture does the shouting
+Rules:    - Ink #131517 on paper #f1efea; red #e42b39 only as a small mark (asterisk, circle, number), never a fill
+          - Nothing above 22px; body 11/16, labels 9/12 caps at 0.14em; weights 400 and 500 only, never bold display
+          - One line of caps runs vertically along an edge, like a book spine: 9px, 0.2em tracking
+          - Every Latin title has its Japanese word beneath at 0.85× in ink soft, same left edge
+          - At least half of any panel is empty paper; text sits in narrow columns ≈ 28% of the width, off-centre
+          - Rules are 1px hairlines at 22% ink; no radius, no shadow, no gradient on chrome; photos grainy B&W
+Swaps:    Akzidenz-Grotesk (licensed, not installed) → Hanken Grotesk, open licence, loaded from Google Fonts.
+          Japanese → Zen Kaku Gothic New. The Fonts · four directions piece shows the alternatives side by side.
+Read by eye: sizes are taken as proportions of each cover and scaled to an interface, so they are ≈.
+Avoid:    condensed bold mastheads, headlines over 22px, rounded corners, drop shadows, colour in menus or windows, centring
+-->
+
+<template id="source" data-name="Source · twelve Cosmos references, tiled" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font: 11px/16px var(--taste-sans); }
+    figure { margin: 0; padding: 20px; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 10px; color: var(--taste-ink-soft); }
+  </style>
+  <figure>
+    <img src="source.png" alt="Twelve reference images: Six magazine, Swiss posters, a Japanese catalogue spread, Undercover, Yohji Yamamoto, Sorrenti, Number (N)ine, Provoke, FRUiTS and Moriyama">
+    <figcaption>source.png · 1680×700 · twelve Cosmos search results fitted to 270×340 on paper. Reference only, third-party work, not committed.</figcaption>
+  </figure>
+</template>
+
+<template id="palette" data-name="Palette · paper, ink, hairline, one red mark" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font: 11px/16px var(--taste-sans); }
+    .wrap { padding: 32px; }
+    .strip { display: flex; height: 96px; box-shadow: inset 0 0 0 1px var(--taste-hair); }
+    .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; margin-top: 24px; }
+    .keys i { display: block; width: 100%; height: 14px; margin-bottom: 8px; box-shadow: inset 0 0 0 1px var(--taste-hair); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip" aria-hidden="true">
+      <div style="flex:40;background:#f1efea"></div><div style="flex:14;background:#e4e3d6"></div><div style="flex:7;background:#fdfdfd"></div><div style="flex:14;background:#b3afa9"></div><div style="flex:10;background:#555455"></div><div style="flex:14;background:#131517"></div><div style="flex:1;background:#e42b39"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#f1efea"></i>#f1efea<div class="role">paper · every surface</div></div>
+      <div><i style="background:#e4e3d6"></i>#e4e3d6<div class="role">glassine · selected, pressed</div></div>
+      <div><i style="background:#fdfdfd"></i>#fdfdfd<div class="role">white · behind pictures only</div></div>
+      <div><i style="background:#131517"></i>#131517<div class="role">ink · type, outlines</div></div>
+      <div><i style="background:#6b6a66"></i>#6b6a66<div class="role">ink soft · Japanese, captions</div></div>
+      <div><i style="background:rgba(19,21,23,.22)"></i>ink 22%<div class="role">hairline · rules, dividers</div></div>
+      <div><i style="background:#e42b39"></i>#e42b39<div class="role">red · a mark, under 1%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · grotesk with Japanese gothic" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 32px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 32px; align-items: end; }
+    .aa { font-size: 96px; line-height: .8; font-weight: 400; letter-spacing: -0.02em; }
+    .aa span { font-family: var(--taste-jp); font-size: 64px; margin-left: 8px; }
+    .set { font-size: 13px; line-height: 20px; color: var(--taste-ink-soft); word-break: break-all; }
+    .set .jp { font-family: var(--taste-jp); display: block; margin-top: 6px; }
+    .weights { grid-column: 1 / -1; margin-top: 24px; border-top: 1px solid var(--taste-hair); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--taste-hair); font-size: 15px; }
+    .weights span { font: 400 9px/12px var(--taste-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .name { grid-column: 1 / -1; margin-top: 12px; font-size: 11px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="aa">Aa<span>写</span></div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789<span class="jp">アーカイブ 写真 映画 暗室 焚き火 設定</span></div>
+    <div class="weights">
+      <div style="font-weight:500">Archive, autumn <span>Hanken Grotesk 500 · titles</span></div>
+      <div style="font-weight:400">Two rolls and a borrowed room <span>Hanken Grotesk 400 · body</span></div>
+      <div style="font-family:var(--taste-jp);font-weight:400">保管庫 秋 <span>Zen Kaku Gothic New 400 · Japanese</span></div>
+    </div>
+    <div class="name">Akzidenz-Grotesk → Hanken Grotesk (open licence). Japanese: Zen Kaku Gothic New.</div>
+  </div>
+</template>
+
+<template id="fonts-explore" data-name="Fonts · four directions to choose from" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--taste-hair); border: 1px solid var(--taste-hair); margin: 24px; }
+    .opt { background: var(--taste-paper); padding: 20px 20px 18px; min-height: 196px; display: flex; flex-direction: column; }
+    .tag { font: 400 9px/12px var(--taste-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taste-ink-soft); display: flex; justify-content: space-between; }
+    .tag b { font-weight: 400; color: var(--taste-red); }
+    .t { margin-top: auto; font-size: 22px; line-height: 26px; }
+    .j { font-size: 13px; line-height: 18px; color: var(--taste-ink-soft); margin-top: 2px; }
+    .b { font-size: 11px; line-height: 16px; margin-top: 12px; max-width: 30ch; }
+    .a .t, .a .b { font-family: "Hanken Grotesk", sans-serif; } .a .t { font-weight: 500; } .a .j { font-family: "Zen Kaku Gothic New", sans-serif; }
+    .b2 .t, .b2 .b, .b2 .j { font-family: "Zen Kaku Gothic New", sans-serif; } .b2 .t { font-weight: 500; }
+    .c .t { font-family: "Shippori Mincho", serif; font-weight: 400; } .c .j { font-family: "Shippori Mincho", serif; } .c .b { font-family: "Hanken Grotesk", sans-serif; }
+    .d .t, .d .b { font-family: "IBM Plex Mono", monospace; } .d .t { font-size: 18px; letter-spacing: -0.01em; } .d .j { font-family: "IBM Plex Sans JP", sans-serif; }
+  </style>
+  <div class="grid">
+    <div class="opt a"><div class="tag"><span>A · Swiss grotesk + gothic</span><b>＊ recommended</b></div><div class="t">Archive</div><div class="j">アーカイブ</div><p class="b">Hanken Grotesk with Zen Kaku Gothic. Closest to Akzidenz; calm, clear at 11px.</p></div>
+    <div class="opt b2"><div class="tag"><span>B · Japanese gothic only</span></div><div class="t">Archive</div><div class="j">アーカイブ</div><p class="b">Zen Kaku Gothic New for both scripts. One voice, softer and rounder Latin.</p></div>
+    <div class="opt c"><div class="tag"><span>C · Mincho titles, grotesk text</span></div><div class="t">Archive</div><div class="j">アーカイブ</div><p class="b">Shippori Mincho for titles, as on the Undercover and Six covers; grotesk for the rest.</p></div>
+    <div class="opt d"><div class="tag"><span>D · Catalogue mono</span></div><div class="t">Archive</div><div class="j">アーカイブ</div><p class="b">IBM Plex Mono with Plex Sans JP. Reads like a hangtag or a stock list.</p></div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · title to label" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: baseline; gap: 24px; padding: 14px 32px; border-top: 1px solid var(--taste-hair); }
+    .row:first-child { border-top: 0; padding-top: 32px; }
+    .row:last-child { padding-bottom: 32px; }
+    .label { font-size: 10px; line-height: 14px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+  </style>
+  <div class="row"><span style="font: 500 22px/26px var(--taste-sans); letter-spacing: -0.01em">The room above the shop</span><span class="label">title · 500 · 22/26 · −0.01em</span></div>
+  <div class="row"><span style="font: 500 12px/16px var(--taste-sans)">Darkroom</span><span class="label">window title · 500 · 12/16 · 0</span></div>
+  <div class="row"><span style="font: 400 11px/16px var(--taste-sans)">Shot on the last roll, printed small, kept in a folder.</span><span class="label">body · 400 · 11/16 · 0</span></div>
+  <div class="row"><span style="font: 400 10px/14px var(--taste-jp); color: var(--taste-ink-soft)">最後のフィルムで撮影</span><span class="label">japanese · 400 · 10/14 · ink soft</span></div>
+  <div class="row"><span style="font: 400 9px/12px var(--taste-sans); letter-spacing: .14em; text-transform: uppercase">12 items · Autumn</span><span class="label">label · 400 · 9/12 · 0.14em · caps</span></div>
+</template>
+
+<template id="signature" data-name="Signature · grainy object, glassine spine" data-w="760" data-h="520">
+  <style>
+    :host { display: grid; grid-template-columns: minmax(0, 1fr) 88px; height: 100%; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .pic { position: relative; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .two { position: absolute; right: 28px; top: 34%; font: 400 34px/1 var(--taste-serif); }
+    .two small { display: block; margin-top: 8px; font: 400 9px/12px var(--taste-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .spine { background: var(--taste-glassine); box-shadow: inset 1px 0 0 var(--taste-hair); display: flex; justify-content: center; padding: 28px 0; }
+    .spine p { margin: 0; writing-mode: vertical-rl; font: 500 11px/1 var(--taste-sans); letter-spacing: .2em; text-transform: uppercase; display: flex; justify-content: space-between; }
+    .spine b { color: var(--taste-red); font-weight: 500; }
+  </style>
+  <div class="pic">
+    <canvas role="img" aria-label="Drawn photograph: a wire coat hanger, close up, grainy black and white on pale paper"></canvas>
+    <div class="two">Two<small>Number 2 · Winter</small></div>
+  </div>
+  <div class="spine"><p><span>Archive of things kept <b>＊</b></span><span>保管庫</span></p></div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const c = root.querySelector('canvas')
+    const draw = () => {
+      const w = c.width = c.clientWidth * 2, h = c.height = c.clientHeight * 2
+      if (!w) return
+      const g = c.getContext('2d')
+      const bg = g.createRadialGradient(w * .4, h * .35, 0, w * .4, h * .35, w * .8); bg.addColorStop(0, '#ecebe4'); bg.addColorStop(1, '#bdbbb2')
+      g.fillStyle = bg; g.fillRect(0, 0, w, h)
+      const wire = (dx, dy, color, width, blur) => {
+        g.save(); g.translate(dx, dy); g.strokeStyle = color; g.lineWidth = width; g.lineCap = 'round'; g.lineJoin = 'round'; g.filter = `blur(${blur}px)`
+        g.beginPath()
+        g.moveTo(w * .38, h * .3)
+        g.bezierCurveTo(w * .38, h * .18, w * .44, h * .1, w * .5, h * .1)
+        g.bezierCurveTo(w * .57, h * .1, w * .6, h * .17, w * .57, h * .23)
+        g.bezierCurveTo(w * .55, h * .27, w * .5, h * .28, w * .5, h * .34)
+        g.lineTo(w * -.05, h * .82)
+        g.lineTo(w * 1.05, h * .82)
+        g.lineTo(w * .5, h * .34)
+        g.stroke(); g.restore()
+      }
+      wire(w * .02, h * .03, 'rgba(40,40,38,.35)', w * .02, w * .012)
+      wire(0, 0, '#1a1b1c', w * .011, 0)
+      wire(-w * .002, -w * .002, 'rgba(255,255,255,.35)', w * .003, 0)
+      const img = g.getImageData(0, 0, w, h), d = img.data
+      for (let i = 0; i < d.length; i += 4) { const l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11 + (Math.random() - .5) * 46; d[i] = d[i + 1] = d[i + 2] = l }
+      g.putImageData(img, 0, 0)
+    }
+    draw(); const ro = new ResizeObserver(draw); ro.observe(c); return () => ro.disconnect()
+  })
+</script>
+
+<template id="mark-spine" data-name="Mark · vertical lines and tiny credits" data-w="420" data-h="320">
+  <style>
+    :host { display: block; height: 100%; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .page { position: relative; height: 100%; }
+    .v { position: absolute; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 9px/1 var(--taste-sans); letter-spacing: .2em; text-transform: uppercase; }
+    .v1 { left: 28px; bottom: 28px; }
+    .v2 { left: 44px; top: 28px; transform: none; color: var(--taste-ink-soft); font-weight: 400; letter-spacing: .1em; }
+    .col { position: absolute; left: 58%; top: 28px; width: 28%; font-size: 9px; line-height: 12px; }
+    .col p { margin: 0 0 8px; }
+    .col .soft { color: var(--taste-ink-soft); }
+    .rule { position: absolute; left: 58%; right: 28px; top: 112px; border-top: 1px solid var(--taste-hair); }
+    .no { position: absolute; right: 28px; bottom: 26px; font-size: 9px; letter-spacing: .14em; }
+  </style>
+  <div class="page">
+    <span class="v v1">Clarity · Concision · Rhythm</span>
+    <span class="v v2">明快 · 簡潔 · 律動</span>
+    <div class="col"><p>Things kept, 1996–2009</p><p class="soft">Printed in London. Set in a grotesk, eleven point and smaller.</p></div>
+    <div class="rule"></div>
+    <span class="no">P. 04</span>
+  </div>
+</template>
+
+<template id="mark-bilingual" data-name="Mark · Latin title, Japanese beneath" data-w="420" data-h="300">
+  <style>
+    :host { display: block; height: 100%; background: #131517; color: var(--taste-paper); font-family: var(--taste-sans); }
+    .wrap { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
+    h4 { margin: 0; font: 400 22px/26px var(--taste-serif); letter-spacing: .02em; }
+    .by { font-size: 11px; line-height: 16px; margin-top: 4px; }
+    .jp { font: 400 13px/18px var(--taste-jp); margin-top: 6px; color: #b3afa9; }
+  </style>
+  <div class="wrap"><h4>A COAT KEPT IN TISSUE</h4><div class="by">Autumn, second hand</div><div class="jp">薄紙に包んだコート</div></div>
+</template>
+
+<template id="mark-grain" data-name="Mark · grain and crushed black" data-w="420" data-h="300">
+  <style>:host { display: block; height: 100%; background: #0c0d0f; } canvas { display: block; width: 100%; height: 100%; }</style>
+  <canvas role="img" aria-label="Drawn photograph: a taxi's lights at night, heavy grain, blacks crushed"></canvas>
+</template>
+<script>
+  taste.setup('mark-grain', (root) => {
+    const c = root.querySelector('canvas')
+    const draw = () => {
+      const w = c.width = c.clientWidth * 2, h = c.height = c.clientHeight * 2
+      if (!w) return
+      const g = c.getContext('2d')
+      const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#3a3c3e'); sky.addColorStop(.55, '#111214'); sky.addColorStop(1, '#050505')
+      g.fillStyle = sky; g.fillRect(0, 0, w, h)
+      g.fillStyle = '#1b1c1e'; g.fillRect(w * .18, h * .52, w * .64, h * .26)
+      for (const x of [.26, .74]) { const l = g.createRadialGradient(w * x, h * .66, 0, w * x, h * .66, w * .14); l.addColorStop(0, '#fff'); l.addColorStop(.2, 'rgba(255,255,255,.7)'); l.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h) }
+      const img = g.getImageData(0, 0, w, h), d = img.data
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 60; let v = d[i] + n; if (v < 20) v = 12; d[i] = d[i + 1] = d[i + 2] = v }
+      g.putImageData(img, 0, 0)
+    }
+    draw(); const ro = new ResizeObserver(draw); ro.observe(c); return () => ro.disconnect()
+  })
+</script>
+
+<template id="mark-picture" data-name="Mark · small picture on an empty page" data-w="420" data-h="320">
+  <style>
+    :host { display: block; height: 100%; background: var(--taste-paper); font-family: var(--taste-sans); color: var(--taste-ink); }
+    .page { position: relative; height: 100%; }
+    .pic { position: absolute; left: 52%; top: 22%; width: 26%; aspect-ratio: 3 / 4; background: var(--taste-white); display: grid; place-items: center; }
+    .pic svg { width: 78%; }
+    .cap { position: absolute; left: 52%; top: calc(22% + 26% * 1.333 * 420 / 320 + 10px); font-size: 9px; line-height: 12px; color: var(--taste-ink-soft); }
+    .cap span { display: block; font-family: var(--taste-jp); }
+    .n { position: absolute; left: 28px; bottom: 26px; font-size: 9px; letter-spacing: .14em; }
+  </style>
+  <div class="page">
+    <div class="pic"><svg viewBox="0 0 60 80" role="img" aria-label="A black knit jumper laid flat on white"><path d="M18 8 L26 6 C28 10 32 10 34 6 L42 8 L56 22 L50 30 L44 24 L44 74 L16 74 L16 24 L10 30 L4 22 Z" fill="#131517"/><path d="M20 30 L40 34 M18 44 L42 40 M22 56 L38 60 M24 66 L36 64" stroke="#fdfdfd" stroke-width="1.4" fill="none" opacity=".8"/></svg></div>
+    <p class="cap">Wool knit, opened by hand<span>手編みのニット</span></p>
+    <span class="n">07 / 12</span>
+  </div>
+</template>
+
+<template id="application" data-name="Application · an old Mac window in this taste" data-w="560" data-h="400">
+  <style>
+    :host { display: grid; place-items: center; height: 100%; background: #d9d7d0; font-family: var(--taste-sans); color: var(--taste-ink); }
+    .win { width: 440px; background: var(--taste-paper); box-shadow: 0 0 0 1px var(--taste-ink); }
+    .bar { position: relative; height: 22px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--taste-ink);
+           background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--taste-hair) 3px 4px) 0 5px / 100% 12px no-repeat; }
+    .bar h5 { margin: 0; padding: 0 10px; background: var(--taste-paper); font: 500 12px/16px var(--taste-sans); }
+    .bar h5 span { font: 400 10px/16px var(--taste-jp); color: var(--taste-ink-soft); margin-left: 6px; }
+    .close { position: absolute; left: 8px; width: 11px; height: 11px; border: 1px solid var(--taste-ink); background: var(--taste-paper); padding: 0; cursor: pointer; }
+    .close:hover { background: var(--taste-glassine); }
+    .close:focus-visible, .item:focus-visible { outline: 1px solid var(--taste-red); outline-offset: 2px; }
+    .info { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid var(--taste-hair); font-size: 9px; line-height: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 8px; padding: 22px 16px 26px; }
+    .item { display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 6px 2px; cursor: default; font: inherit; color: inherit; }
+    .item svg { width: 36px; height: 36px; }
+    .item b { font-weight: 400; font-size: 11px; line-height: 14px; padding: 0 3px; }
+    .item i { font-style: normal; font: 400 9px/12px var(--taste-jp); color: var(--taste-ink-soft); }
+    .item[aria-pressed="true"] b { background: var(--taste-ink); color: var(--taste-paper); }
+    .item[aria-pressed="true"] svg { opacity: .55; }
+  </style>
+  <div class="win" role="group" aria-label="Archive window">
+    <div class="bar"><button class="close" type="button" aria-label="Close"></button><h5>Archive<span>アーカイブ</span></h5></div>
+    <div class="info"><span>4 items</span><span>Autumn</span></div>
+    <div class="grid">
+      <button class="item" type="button" aria-pressed="true"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 9h10l2 3h16v18H4z" fill="none" stroke="#131517"/></svg><b>Pieces</b><i>服</i></button>
+      <button class="item" type="button" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="9" width="26" height="18" fill="none" stroke="#131517"/><path d="M5 13h26M5 23h26" stroke="#131517" stroke-dasharray="2 2"/></svg><b>Films</b><i>映画</i></button>
+      <button class="item" type="button" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="11" width="26" height="17" fill="none" stroke="#131517"/><circle cx="18" cy="19.5" r="5" fill="none" stroke="#131517"/><path d="M12 11l2-3h8l2 3" fill="none" stroke="#131517"/></svg><b>Darkroom</b><i>暗室</i></button>
+      <button class="item" type="button" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 6h13l5 5v19H9z" fill="none" stroke="#131517"/><path d="M13 16h10M13 20h10M13 24h6" stroke="#131517"/><circle cx="26" cy="27" r="2" fill="#e42b39"/></svg><b>Read Me</b><i>はじめに</i></button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const items = [...root.querySelectorAll('.item')]
+    const pick = (e) => items.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)))
+    items.forEach((b) => b.addEventListener('click', pick))
+    return () => items.forEach((b) => b.removeEventListener('click', pick))
+  })
+</script>
+</body>
+</html>

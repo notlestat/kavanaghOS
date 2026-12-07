@@ -55,7 +55,7 @@ export function describe(target: Target): WindowSpec {
         render: (win) => <Cinema film={win.target.kind === "app" ? win.target.arg : undefined} />,
       };
     case "darkroom":
-      return { title: "Darkroom", jp: "暗室", icon: "camera", ...fixed(560, 520), scroll: false, render: () => <Darkroom /> };
+      return { title: "Darkroom", jp: "暗室", icon: "camera", ...fixed(560, 560), scroll: false, render: () => <Darkroom /> };
     case "bonfire":
       return { title: "Bonfire", jp: "篝火", icon: "bonfire", ...fixed(320, 300), scroll: false, render: () => <Bonfire /> };
     case "about":

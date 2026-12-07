@@ -1048,6 +1048,183 @@ input {
   padding: 12px;
 }
 
+.darkroom__tabs {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 10px;
+}
+
+.darkroom__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 22px;
+  padding: 0 14px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  cursor: default;
+}
+
+.darkroom__tab + .darkroom__tab {
+  border-left: 0;
+}
+
+.darkroom__tab span {
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.darkroom__tab[aria-pressed="true"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.darkroom__tab[aria-pressed="true"] span {
+  color: var(--glassine);
+}
+
+.darkroom__develop-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-width: 448px;
+  margin: 0 auto 10px;
+  padding: 24px;
+  border: 1px dashed var(--hair);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.darkroom__frame[aria-current="true"] img {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+/* ---------- Polaroid ---------- */
+.polaroid {
+  display: grid;
+  grid-template-columns: minmax(0, 236px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 0 0 10px;
+}
+
+/* 600-type proportions: a 79 mm image in an 88 by 107 mm frame. */
+.polaroid__print {
+  margin: 0;
+  padding: 5.7% 5.7% 0;
+  background: #f6f4ee;
+  border: 1px solid var(--hair);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.polaroid__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #2c3a3a;
+}
+
+/* Instant film starts murky blue-grey and clears as it develops. */
+.polaroid__image.is-developing {
+  animation: develop 3.2s ease-out both;
+}
+
+@keyframes develop {
+  from {
+    filter: brightness(0.35) saturate(0.2) sepia(0.5) hue-rotate(150deg) contrast(0.6);
+  }
+  60% {
+    filter: brightness(0.85) saturate(0.6) contrast(0.85);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.polaroid__caption {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 2px;
+}
+
+.polaroid__controls {
+  display: grid;
+  gap: 7px;
+}
+
+.polaroid__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 4px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.polaroid__legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.polaroid__legend span {
+  margin-left: 6px;
+  letter-spacing: 0;
+}
+
+.polaroid__slider {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.polaroid__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* A 1-bit slider: hairline track, square thumb. */
+.mac-slider {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: linear-gradient(var(--black), var(--black)) center / 100% 1px no-repeat;
+}
+
+.mac-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 14px;
+  border: 1px solid var(--black);
+  background: var(--white);
+}
+
+.mac-slider::-moz-range-thumb {
+  width: 9px;
+  height: 14px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+}
+
+.mac-slider:focus-visible {
+  outline: 1px dotted var(--black);
+  outline-offset: 2px;
+}
+
 .darkroom__viewfinder {
   position: relative;
   width: 100%;
@@ -1144,6 +1321,7 @@ input {
   width: 64px;
   height: 48px;
   border: 1px solid var(--black);
+  object-fit: cover;
   image-rendering: pixelated;
 }
 
@@ -1567,6 +1745,15 @@ input {
 
   .darkroom__controls {
     flex-wrap: wrap;
+  }
+
+  .polaroid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .polaroid__print {
+    width: min(100%, 260px);
+    margin: 0 auto;
   }
 
   .welcome__actions .mac-check {

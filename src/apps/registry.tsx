@@ -31,11 +31,12 @@ export function describe(target: Target): WindowSpec {
   if (target.kind === "folder" || target.kind === "document") {
     const node = getNode(target.id);
     const isFolder = target.kind === "folder";
+    const hasPlates = node.type === "document" && Boolean(node.doc.images || node.doc.video);
     return {
       title: node.name,
       jp: node.jp,
       icon: node.icon,
-      size: isFolder ? { w: 460, h: 300 } : { w: 420, h: 440 },
+      size: isFolder ? { w: 460, h: 300 } : hasPlates ? { w: 520, h: 560 } : { w: 420, h: 440 },
       min: { w: 240, h: 160 },
       resizable: true,
       scroll: true,

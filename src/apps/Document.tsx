@@ -1,9 +1,10 @@
 import { getNode } from "../system/fs";
+import { prefersReducedMotion } from "../ui/open";
 
 export function Document({ id }: { id: string }) {
   const node = getNode(id);
   if (node.type !== "document") return null;
-  const { kicker, facts, paragraphs, inOs } = node.doc;
+  const { kicker, facts, paragraphs, inOs, images, video, link } = node.doc;
 
   return (
     <article className="doc">
@@ -26,6 +27,37 @@ export function Document({ id }: { id: string }) {
         <p key={p} className="doc__p">
           {p}
         </p>
+      ))}
+      {link && (
+        <p className="doc__link">
+          <a className="mac-button" href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+        </p>
+      )}
+      {video && (
+        <figure className="doc__plate">
+          <video
+            src={video.src}
+            poster={video.poster}
+            aria-label={video.label}
+            muted
+            loop
+            playsInline
+            controls
+            autoPlay={!prefersReducedMotion()}
+          />
+          <figcaption>{video.label}</figcaption>
+        </figure>
+      )}
+      {images?.map((img, i) => (
+        <figure key={img.src} className="doc__plate">
+          <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+          <figcaption>
+            <span className="doc__plate-no">Pl. {String(i + 1).padStart(2, "0")}</span>
+            {img.caption}
+          </figcaption>
+        </figure>
       ))}
       {inOs && (
         <aside className="doc__in-os">

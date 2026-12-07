@@ -727,6 +727,46 @@ input {
   text-wrap: pretty;
 }
 
+.doc__link {
+  margin: 16px 0 4px;
+}
+
+.doc__link .mac-button {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Plates: images set like a catalogue, one per row, numbered in small caps. */
+.doc__plate {
+  margin: 22px 0 0;
+}
+
+.doc__plate img,
+.doc__plate video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--glassine);
+  border: 1px solid var(--black);
+}
+
+.doc__plate figcaption {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.doc__plate-no {
+  color: var(--black);
+}
+
 .doc__in-os {
   margin-top: 22px;
   padding: 10px 0 0;

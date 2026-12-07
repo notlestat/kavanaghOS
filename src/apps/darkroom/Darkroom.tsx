@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../../ui/open";
 import { applyFilter, filters, type Filter } from "./filters";
-import { CIRCLE_PATH, GLYPH_H, handPaths, handWidth } from "./hand";
+import { CIRCLE_PATH, handPaths } from "./hand";
+import { HandNumber } from "./HandNumber";
+import { loadImage, Polaroid, SIDE } from "./Polaroid";
 
 const W = 320;
 const H = 240;
 const MAX_FRAMES = 12;
+
+/** One exposure: the filtered frame for the contact sheet, and a clean square copy to develop. */
+interface Shot {
+  sheet: string;
+  raw: string;
+  /** Fixes the grain pattern for this shot. */
+  seed: number;
+}
 
 type CameraState =
   | { status: "idle" }
@@ -17,7 +27,10 @@ type CameraState =
 export function Darkroom() {
   const [camera, setCamera] = useState<CameraState>({ status: "idle" });
   const [filter, setFilter] = useState<Filter>("bit");
-  const [frames, setFrames] = useState<string[]>([]);
+  const [frames, setFrames] = useState<Shot[]>([]);
+  const [tab, setTab] = useState<"camera" | "develop">("camera");
+  /** The shot on the Develop tab, by index. */
+  const [developing, setDeveloping] = useState(0);
   /** Frames circled in grease pencil, by index. */
   const [picks, setPicks] = useState<Set<number>>(() => new Set());
   const [flashOn, setFlashOn] = useState(false);
@@ -30,12 +43,19 @@ export function Darkroom() {
   // Stop the camera when the window closes.
   useEffect(() => () => streamRef.current?.getTracks().forEach((t) => t.stop()), []);
 
+  // Filter once per new camera frame, not once per screen refresh. A 120 Hz screen
+  // would otherwise run the filter four times per 30 fps camera frame, and the
+  // random grain in Provoke and Flash would repaint every pixel each time.
+  // The Develop tab hides the viewfinder, so the loop pauses there.
   useEffect(() => {
-    if (camera.status !== "live") return;
+    if (camera.status !== "live" || tab !== "camera") return;
     const video = videoRef.current;
     const ctx = canvasRef.current?.getContext("2d", { willReadFrequently: true });
     if (!video || !ctx) return;
-    let raf = 0;
+    // Firefox before 132 has no requestVideoFrameCallback, though the DOM types always include it.
+    const perFrame = typeof video.requestVideoFrameCallback === "function";
+    let handle = 0;
+    let lastTime = -1;
     const draw = () => {
       if (video.readyState >= 2) {
         // Crop the video to 4:3 and mirror it, like a photo booth.
@@ -51,11 +71,23 @@ export function Darkroom() {
         applyFilter(img, filterRef.current);
         ctx.putImageData(img, 0, 0);
       }
-      raf = requestAnimationFrame(draw);
     };
-    draw();
-    return () => cancelAnimationFrame(raf);
-  }, [camera.status]);
+    const loop = () => {
+      if (perFrame) {
+        draw();
+        handle = video.requestVideoFrameCallback(loop);
+      } else {
+        // Older browsers: check each screen refresh, draw only when the video moved on.
+        if (video.currentTime !== lastTime) {
+          lastTime = video.currentTime;
+          draw();
+        }
+        handle = requestAnimationFrame(loop);
+      }
+    };
+    loop();
+    return () => (perFrame ? video.cancelVideoFrameCallback(handle) : cancelAnimationFrame(handle));
+  }, [camera.status, tab]);
 
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -87,11 +119,14 @@ export function Darkroom() {
 
   function shoot() {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const video = videoRef.current;
+    if (!canvas || !video) return;
+    const shot: Shot = { sheet: canvas.toDataURL("image/png"), raw: squareCopy(video), seed: (Math.random() * 2 ** 32) >>> 0 };
     setFrames((f) => {
-      const next = [...f, canvas.toDataURL("image/png")];
+      const next = [...f, shot];
       // When the roll is full the oldest frame drops off, so every circle moves back one.
       if (next.length > MAX_FRAMES) setPicks((p) => new Set([...p].map((i) => i - 1).filter((i) => i >= 0)));
+      setDeveloping(Math.min(next.length, MAX_FRAMES) - 1);
       return next.slice(-MAX_FRAMES);
     });
     if (!prefersReducedMotion()) {
@@ -131,7 +166,7 @@ export function Darkroom() {
     ctx.lineWidth = 1.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    const images = await Promise.all(frames.map(loadImage));
+    const images = await Promise.all(frames.map((f) => loadImage(f.sheet)));
     images.forEach((img, i) => {
       const x = pad + (i % cols) * (tw + pad);
       const y = pad + 18 + Math.floor(i / cols) * (th + label + pad);
@@ -156,86 +191,127 @@ export function Darkroom() {
   }
 
   const live = camera.status === "live";
+  const developingShot = frames[Math.min(developing, frames.length - 1)];
 
   return (
     <div className="darkroom">
-      <div className="darkroom__viewfinder">
-        <video ref={videoRef} className="visually-hidden" playsInline muted />
-        <canvas
-          ref={canvasRef}
-          width={W}
-          height={H}
-          className={`darkroom__canvas${live ? "" : " is-hidden"}`}
-          aria-label="Camera preview"
-        />
-        {!live && (
-          <div className="darkroom__idle">
-            {camera.status === "error" ? (
-              <p role="alert">{camera.message}</p>
-            ) : (
-              <p>The camera only starts when you ask. Nothing leaves this browser.</p>
-            )}
-            <button
-              type="button"
-              className="mac-button mac-button--default"
-              onClick={start}
-              disabled={camera.status === "starting"}
-            >
-              {camera.status === "starting" ? "Starting…" : "Start Camera"}
-            </button>
-          </div>
-        )}
-        {flashOn && <div className="darkroom__flash" aria-hidden="true" />}
+      <div className="darkroom__tabs" role="group" aria-label="Darkroom mode">
+        <button type="button" className="darkroom__tab" aria-pressed={tab === "camera"} onClick={() => setTab("camera")}>
+          Camera<span lang="ja">撮影</span>
+        </button>
+        <button type="button" className="darkroom__tab" aria-pressed={tab === "develop"} onClick={() => setTab("develop")}>
+          Develop<span lang="ja">現像</span>
+        </button>
       </div>
 
-      <div className="darkroom__controls">
-        <fieldset className="darkroom__filters">
-          <legend className="visually-hidden">Filter</legend>
-          {filters.map((f) => (
-            <label key={f.id} className="mac-radio" title={f.hint}>
-              <input
-                type="radio"
-                name="darkroom-filter"
-                value={f.id}
-                checked={filter === f.id}
-                onChange={() => setFilter(f.id)}
-              />
-              <span>{f.label}</span>
-            </label>
-          ))}
-        </fieldset>
-        <button type="button" className="mac-button" onClick={shoot} disabled={!live}>
-          Shoot
-        </button>
-        <button type="button" className="mac-button" onClick={saveSheet} disabled={frames.length === 0}>
-          Save Sheet
-        </button>
+      {/* The camera stays mounted on the Develop tab, so switching back doesn't restart it. */}
+      <div hidden={tab !== "camera"}>
+        <div className="darkroom__viewfinder">
+          <video ref={videoRef} className="visually-hidden" playsInline muted />
+          <canvas
+            ref={canvasRef}
+            width={W}
+            height={H}
+            className={`darkroom__canvas${live ? "" : " is-hidden"}`}
+            aria-label="Camera preview"
+          />
+          {!live && (
+            <div className="darkroom__idle">
+              {camera.status === "error" ? (
+                <p role="alert">{camera.message}</p>
+              ) : (
+                <p>The camera only starts when you ask. Nothing leaves this browser.</p>
+              )}
+              <button
+                type="button"
+                className="mac-button mac-button--default"
+                onClick={start}
+                disabled={camera.status === "starting"}
+              >
+                {camera.status === "starting" ? "Starting…" : "Start Camera"}
+              </button>
+            </div>
+          )}
+          {flashOn && <div className="darkroom__flash" aria-hidden="true" />}
+        </div>
+
+        <div className="darkroom__controls">
+          <fieldset className="darkroom__filters">
+            <legend className="visually-hidden">Filter</legend>
+            {filters.map((f) => (
+              <label key={f.id} className="mac-radio" title={f.hint}>
+                <input
+                  type="radio"
+                  name="darkroom-filter"
+                  value={f.id}
+                  checked={filter === f.id}
+                  onChange={() => setFilter(f.id)}
+                />
+                <span>{f.label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" className="mac-button" onClick={shoot} disabled={!live}>
+            Shoot
+          </button>
+          <button type="button" className="mac-button" onClick={saveSheet} disabled={frames.length === 0}>
+            Save Sheet
+          </button>
+        </div>
       </div>
+
+      {tab === "develop" &&
+        (developingShot ? (
+          <Polaroid
+            raw={developingShot.raw}
+            seed={developingShot.seed}
+            label={`${frames.indexOf(developingShot) + 1}A`}
+          />
+        ) : (
+          <p className="darkroom__develop-empty">
+            Nothing to develop yet. Shoot a frame on the Camera tab, then pick it from the contact sheet below.
+          </p>
+        ))}
 
       <ol className="darkroom__sheet" aria-label="Contact sheet">
         {frames.length === 0 && (
           <li className="darkroom__empty">Contact sheet. Frames you shoot land here; click one to circle it.</li>
         )}
-        {frames.map((src, i) => {
+        {frames.map((shot, i) => {
           const picked = picks.has(i);
+          const label = `${i + 1}A`;
           return (
-            <li key={src.slice(-32) + i}>
-              <button
-                type="button"
-                className="darkroom__frame"
-                aria-pressed={picked}
-                aria-label={`Frame ${i + 1}A${picked ? ", circled" : ""}`}
-                title={picked ? "Remove the circle" : "Circle this frame"}
-                onClick={() => togglePick(i)}
-              >
-                <img src={src} alt="" />
-                <HandNumber text={`${i + 1}A`} />
-                {picked && (
-                  <svg className="darkroom__circle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d={CIRCLE_PATH} />
-                  </svg>
-                )}
-              </button>
+            <li key={shot.seed}>
+              {tab === "camera" ? (
+                <button
+                  type="button"
+                  className="darkroom__frame"
+                  aria-pressed={picked}
+                  aria-label={`Frame ${label}${picked ? ", circled" : ""}`}
+                  title={picked ? "Remove the circle" : "Circle this frame"}
+                  onClick={() => togglePick(i)}
+                >
+                  <img src={shot.sheet} alt="" />
+                  <HandNumber text={label} />
+                  {picked && (
+                    <svg className="darkroom__circle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                      <path d={CIRCLE_PATH} />
+                    </svg>
+                  )}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="darkroom__frame"
+                  aria-current={shot === developingShot}
+                  aria-label={`Develop frame ${label}`}
+                  title="Develop this frame"
+                  onClick={() => setDeveloping(i)}
+                >
+                  <img src={shot.raw} alt="" />
+                  <HandNumber text={label} />
+                </button>
+              )}
             </li>
           );
         })}
@@ -244,23 +320,15 @@ export function Darkroom() {
   );
 }
 
-/** A frame number in red grease pencil. */
-function HandNumber({ text }: { text: string }) {
-  const w = handWidth(text);
-  return (
-    <svg className="hand" viewBox={`-1 -1 ${w + 2} ${GLYPH_H + 2}`} width={(w + 2) * 0.85} height={(GLYPH_H + 2) * 0.85} aria-hidden="true">
-      {handPaths(text).map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
-  );
-}
-
-function loadImage(src: string) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
+/** The middle square of the video, mirrored like the viewfinder, at full size for developing. */
+function squareCopy(video: HTMLVideoElement) {
+  const c = document.createElement("canvas");
+  c.width = c.height = SIDE;
+  const ctx = c.getContext("2d");
+  if (!ctx) return "";
+  const side = Math.min(video.videoWidth, video.videoHeight);
+  ctx.translate(SIDE, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(video, (video.videoWidth - side) / 2, (video.videoHeight - side) / 2, side, side, 0, 0, SIDE, SIDE);
+  return c.toDataURL("image/jpeg", 0.92);
 }

@@ -4,7 +4,7 @@ import type { Target, WindowState } from "../system/windows";
 import type { IconName } from "../ui/icons";
 import { About } from "./About";
 import { Bonfire } from "./Bonfire";
-import { Cinema } from "./Cinema";
+import { Cinema } from "./cinema/Cinema";
 import { ControlPanel } from "./ControlPanel";
 import { Darkroom } from "./darkroom/Darkroom";
 import { Document } from "./Document";
@@ -31,11 +31,12 @@ export function describe(target: Target): WindowSpec {
   if (target.kind === "folder" || target.kind === "document") {
     const node = getNode(target.id);
     const isFolder = target.kind === "folder";
+    const hasPlates = node.type === "document" && Boolean(node.doc.images || node.doc.video);
     return {
       title: node.name,
       jp: node.jp,
       icon: node.icon,
-      size: isFolder ? { w: 460, h: 300 } : { w: 420, h: 440 },
+      size: isFolder ? { w: 460, h: 300 } : hasPlates ? { w: 520, h: 560 } : { w: 420, h: 440 },
       min: { w: 240, h: 160 },
       resizable: true,
       scroll: true,
@@ -49,12 +50,14 @@ export function describe(target: Target): WindowSpec {
         title: "Cinema",
         jp: "映画館",
         icon: "film",
-        ...fixed(600, 400),
+        size: { w: 700, h: 500 },
+        min: { w: 460, h: 360 },
+        resizable: true,
         scroll: false,
         render: (win) => <Cinema film={win.target.kind === "app" ? win.target.arg : undefined} />,
       };
     case "darkroom":
-      return { title: "Darkroom", jp: "暗室", icon: "camera", ...fixed(560, 520), scroll: false, render: () => <Darkroom /> };
+      return { title: "Darkroom", jp: "暗室", icon: "camera", ...fixed(560, 560), scroll: false, render: () => <Darkroom /> };
     case "bonfire":
       return { title: "Bonfire", jp: "篝火", icon: "bonfire", ...fixed(320, 300), scroll: false, render: () => <Bonfire /> };
     case "about":

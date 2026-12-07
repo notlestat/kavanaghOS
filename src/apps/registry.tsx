@@ -4,7 +4,7 @@ import type { Target, WindowState } from "../system/windows";
 import type { IconName } from "../ui/icons";
 import { About } from "./About";
 import { Bonfire } from "./Bonfire";
-import { Cinema } from "./Cinema";
+import { Cinema } from "./cinema/Cinema";
 import { ControlPanel } from "./ControlPanel";
 import { Darkroom } from "./darkroom/Darkroom";
 import { Document } from "./Document";
@@ -50,7 +50,9 @@ export function describe(target: Target): WindowSpec {
         title: "Cinema",
         jp: "映画館",
         icon: "film",
-        ...fixed(600, 400),
+        size: { w: 700, h: 500 },
+        min: { w: 460, h: 360 },
+        resizable: true,
         scroll: false,
         render: (win) => <Cinema film={win.target.kind === "app" ? win.target.arg : undefined} />,
       };

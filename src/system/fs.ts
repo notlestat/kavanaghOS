@@ -63,7 +63,7 @@ const nodes: FsNode[] = [
       kicker: "kavanaghOS 0.2",
       paragraphs: [
         "I'm Corey Kavanagh, an art director and designer in London. I work across art direction, branding, creative technology and video.",
-        "kavanaghOS is my personal operating system in the browser. Its folders hold my archive, the films I return to, my design references and my projects. Its apps play film title cards, shoot contact sheets from your webcam, and save the desktop the way you left it.",
+        "kavanaghOS is my personal operating system in the browser. Its folders hold my archive, the films I return to, my design references and my projects. Its apps keep my film diary, shoot contact sheets and Polaroids from your webcam, and save the desktop the way you left it.",
       ],
     },
   },

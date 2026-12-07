@@ -733,6 +733,8 @@ input {
 
 .doc__link .mac-button {
   display: inline-block;
+  margin-left: 0;
+  line-height: 20px;
   text-decoration: none;
   color: inherit;
 }
@@ -785,64 +787,212 @@ input {
   color: var(--ink-soft);
 }
 
-/* ---------- Cinema ---------- */
-.cinema {
+/* ---------- Cinema: a film diary ---------- */
+.lbx {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100%;
 }
 
-.cinema__list {
+.lbx__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--black);
+}
+
+.lbx__tabs {
   margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.lbx__profile,
+.lbx__more a {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lbx__body {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.lbx__list {
+  min-height: 0;
   border-right: 1px solid var(--black);
 }
 
-.cinema__film {
-  width: 100%;
+.lbx__page {
+  min-height: 0;
+}
+
+.lbx__month {
+  position: sticky;
+  top: 0;
   display: flex;
   justify-content: space-between;
+  margin: 0;
+  padding: 10px 10px 5px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--white);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lbx__month span {
+  letter-spacing: 0;
+}
+
+.lbx__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lbx__row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 8px;
-  padding: 7px 10px;
+  width: 100%;
+  padding: 6px 10px;
   border: 0;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px solid var(--hair);
   background: none;
+  color: inherit;
   text-align: left;
   cursor: default;
 }
 
-.cinema__film-title {
-  font-weight: 500;
+.lbx__row[aria-current="true"] {
+  background: var(--black);
+  color: var(--white);
 }
 
-.cinema__film-year {
+.lbx__day {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
 }
 
-.cinema__film[aria-current="true"] {
-  background: var(--black);
-  color: var(--white);
+.lbx__row[aria-current="true"] .lbx__day,
+.lbx__row[aria-current="true"] .lbx__mark {
+  color: var(--glassine);
 }
 
-.cinema__stage {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 12px;
-}
-
-.cinema__screen {
-  position: relative;
-  height: 250px;
-  display: grid;
-  place-items: center;
+.lbx__row-title {
   overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lbx__mark {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.lbx__stars {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lbx__more,
+.lbx__empty {
+  margin: 0;
+  padding: 10px;
+}
+
+.lbx__film {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px 24px 30px;
+}
+
+.lbx__poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid var(--black);
   background: var(--black);
-  color: var(--white);
-  text-align: center;
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.lbx__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 200ms ease-out;
+}
+
+.lbx__poster:hover img {
+  filter: none;
+}
+
+.lbx__year {
+  margin: 2px 0 18px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.lbx__review {
+  margin: 0 0 4px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--black);
+}
+
+.lbx__review p {
+  max-width: 32em;
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.lbx__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--black);
+}
+
+.lbx__stat {
+  margin: 0;
+  font-size: 11px;
+}
+
+.lbx__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 26px;
+}
+
+.lbx__bin {
+  width: 9px;
+  min-height: 1px;
+  background: var(--fill-50);
+  border: 1px solid var(--black);
+  border-bottom: 0;
+}
+
+.lbx__chart-end {
+  align-self: center;
+  padding: 0 4px;
+  font-size: 8px;
+  color: var(--ink-soft);
 }
 
 .static {
@@ -851,70 +1001,6 @@ input {
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
-}
-
-.card {
-  margin: 0;
-}
-
-.card--title {
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.card--credit {
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.card--credit strong {
-  font-size: 24px;
-  letter-spacing: -0.02em;
-}
-
-.card--clock {
-  font-size: 48px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.card--freeze {
-  position: absolute;
-  inset: 0;
-}
-
-.card__caption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  margin: 0;
-  padding: 2px 6px;
-  background: var(--black);
-  font-weight: 500;
-}
-
-.cinema__controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.cinema__timecode {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.cinema__meta {
-  margin-left: auto;
-  font-size: 12px;
-}
-
-.cinema__note {
-  margin: 8px 0 0;
-  font-size: 12px;
 }
 
 /* ---------- Bonfire ---------- */
@@ -1723,24 +1809,24 @@ input {
     max-width: 96px;
   }
 
-  .cinema {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+  .lbx__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 40% minmax(0, 1fr);
   }
 
-  .cinema__list {
-    display: flex;
+  .lbx__list {
     border-right: 0;
+    border-bottom: 1px solid var(--black);
   }
 
-  .cinema__list li {
-    flex: 1;
+  .lbx__film {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
   }
 
-  .cinema__film {
-    flex-direction: column;
-    gap: 0;
-    border-right: 1px solid var(--black);
+  .lbx__foot {
+    flex-wrap: wrap;
   }
 
   .darkroom__controls {

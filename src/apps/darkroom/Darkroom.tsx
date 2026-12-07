@@ -43,12 +43,19 @@ export function Darkroom() {
   // Stop the camera when the window closes.
   useEffect(() => () => streamRef.current?.getTracks().forEach((t) => t.stop()), []);
 
+  // Filter once per new camera frame, not once per screen refresh. A 120 Hz screen
+  // would otherwise run the filter four times per 30 fps camera frame, and the
+  // random grain in Provoke and Flash would repaint every pixel each time.
+  // The Develop tab hides the viewfinder, so the loop pauses there.
   useEffect(() => {
-    if (camera.status !== "live") return;
+    if (camera.status !== "live" || tab !== "camera") return;
     const video = videoRef.current;
     const ctx = canvasRef.current?.getContext("2d", { willReadFrequently: true });
     if (!video || !ctx) return;
-    let raf = 0;
+    // Firefox before 132 has no requestVideoFrameCallback, though the DOM types always include it.
+    const perFrame = typeof video.requestVideoFrameCallback === "function";
+    let handle = 0;
+    let lastTime = -1;
     const draw = () => {
       if (video.readyState >= 2) {
         // Crop the video to 4:3 and mirror it, like a photo booth.
@@ -64,11 +71,23 @@ export function Darkroom() {
         applyFilter(img, filterRef.current);
         ctx.putImageData(img, 0, 0);
       }
-      raf = requestAnimationFrame(draw);
     };
-    draw();
-    return () => cancelAnimationFrame(raf);
-  }, [camera.status]);
+    const loop = () => {
+      if (perFrame) {
+        draw();
+        handle = video.requestVideoFrameCallback(loop);
+      } else {
+        // Older browsers: check each screen refresh, draw only when the video moved on.
+        if (video.currentTime !== lastTime) {
+          lastTime = video.currentTime;
+          draw();
+        }
+        handle = requestAnimationFrame(loop);
+      }
+    };
+    loop();
+    return () => (perFrame ? video.cancelVideoFrameCallback(handle) : cancelAnimationFrame(handle));
+  }, [camera.status, tab]);
 
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia) {
